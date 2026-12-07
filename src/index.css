@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Brand tokens taken from the USERDES wireframe.
+   Tailwind v4 turns every --color-* variable into utilities:
+   bg-brand, text-brand-dark, border-panel, ... */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+
+  --color-brand: #a115f8;
+  --color-brand-dark: #5d0e8e;
+  --color-brand-soft: #f3e3ff;
+  --color-panel: #d9d9d9;
+  --color-ink: #1b1b1f;
+
+  --shadow-pixel: 3px 3px 0 #2a0a45;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
