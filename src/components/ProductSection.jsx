@@ -7,7 +7,7 @@ export default function ProductSection({ category, products }) {
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="my-6 scroll-mt-32 lg:my-10">
-      <div className="grid bg-panel md:grid-cols-[17rem_1fr] lg:grid-cols-[22rem_1fr]">
+      <div className="grid grid-cols-1 bg-panel md:grid-cols-[17rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)]">
         <div className="relative overflow-hidden">
           <img src={img(banner)} alt="" className="h-44 w-full object-cover md:h-full" />
           <h2
