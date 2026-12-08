@@ -4,7 +4,7 @@ import SearchBox from './SearchBox.jsx'
 import CategoryNav from './CategoryNav.jsx'
 import { img } from '../utils/format.js'
 
-export default function Navbar({ cartCount = 0, search, onSearchChange, categories, activeCategory, onSelectCategory }) {
+export default function Navbar({ cartCount = 0, onCartClick, search, onSearchChange, categories, activeCategory, onSelectCategory }) {
   // toggle state: is the mobile menu open?
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -25,7 +25,7 @@ export default function Navbar({ cartCount = 0, search, onSearchChange, categori
         <SearchBox value={search} onChange={onSearchChange} className="hidden flex-1 md:flex" />
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
-          <button type="button" aria-label={`Open cart, ${cartCount} items`} className="relative cursor-pointer p-1 hover:text-brand">
+          <button type="button" onClick={onCartClick} aria-label={`Open cart, ${cartCount} items`} className="relative cursor-pointer p-1 hover:text-brand">
             <ShoppingBag size={30} strokeWidth={1.5} />
             {cartCount > 0 && (
               <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-xs font-bold text-white">{cartCount}</span>
