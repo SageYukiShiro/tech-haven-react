@@ -1,3 +1,4 @@
+import NewsletterForm from './NewsletterForm.jsx'
 import { footerLinks, socials } from '../data/products.js'
 import { img } from '../utils/format.js'
 
@@ -35,6 +36,10 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="border-t border-white/30 pt-6 md:col-span-3">
+          <NewsletterForm />
         </div>
       </div>
 

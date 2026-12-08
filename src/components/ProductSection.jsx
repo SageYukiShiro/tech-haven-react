@@ -2,7 +2,7 @@ import ProductCard from './ProductCard.jsx'
 import { img } from '../utils/format.js'
 
 // One category band: big picture on the left, a strip of product cards on the right.
-export default function ProductSection({ category, products, quantities, onAdd }) {
+export default function ProductSection({ category, products, quantities, onAdd, wishlist, onToggleLike }) {
   const { id, label, banner } = category
 
   return (
@@ -22,7 +22,7 @@ export default function ProductSection({ category, products, quantities, onAdd }
           <div className="flex w-full snap-x snap-mandatory overflow-x-auto rounded-3xl bg-white shadow-sm [scrollbar-width:none]">
             {/* .map() turns the array of product objects into cards; key must be unique */}
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} quantityInCart={quantities[product.id] ?? 0} onAdd={onAdd} />
+              <ProductCard key={product.id} product={product} quantityInCart={quantities[product.id] ?? 0} onAdd={onAdd} liked={wishlist.includes(product.id)} onToggleLike={onToggleLike} />
             ))}
           </div>
         </div>

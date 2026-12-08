@@ -1,13 +1,26 @@
+import { Heart } from 'lucide-react'
 import { formatPeso, img } from '../utils/format.js'
 
 // Props are destructured in the parameter list. The parent hands down one product,
-// how many are already in the cart, and a function to call when the button is clicked.
-export default function ProductCard({ product, quantityInCart, onAdd }) {
+// how many are already in the cart, whether it is wishlisted, and the functions to call
+// when the buttons are clicked.
+export default function ProductCard({ product, quantityInCart, onAdd, liked, onToggleLike }) {
   const { id, name, price, image } = product
 
   return (
     <article className="flex shrink-0 grow basis-40 snap-start flex-col border-r border-neutral-200 p-3 last:border-r-0 sm:basis-44">
-      <img src={img(image)} alt={name} loading="lazy" className="h-32 w-full object-contain" />
+      <div className="relative">
+        <img src={img(image)} alt={name} loading="lazy" className="h-32 w-full object-contain" />
+        <button
+          type="button"
+          aria-pressed={liked}
+          aria-label={liked ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+          onClick={() => onToggleLike(id)}
+          className="absolute right-0 top-0 cursor-pointer p-1 text-neutral-400 transition hover:scale-110 hover:text-brand"
+        >
+          <Heart size={20} className={liked ? 'fill-brand text-brand' : ''} />
+        </button>
+      </div>
       <p className="mt-3 font-bold">{formatPeso(price)}</p>
       <h3 className="mb-3 mt-1 text-[0.78rem] font-semibold leading-tight">{name}</h3>
       <button

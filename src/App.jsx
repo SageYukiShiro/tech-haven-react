@@ -13,6 +13,7 @@ export default function App() {
   const [cart, setCart] = useState([]) // [{ id, qty }]
   const [cartOpen, setCartOpen] = useState(false)
   const [order, setOrder] = useState(null) // { count, total } after checking out
+  const [wishlist, setWishlist] = useState([]) // ids of hearted products
 
   const selectCategory = (id) => {
     setActiveCategory(id)
@@ -35,6 +36,9 @@ export default function App() {
     )
 
   const removeFromCart = (id) => setCart((current) => current.filter((line) => line.id !== id))
+
+  const toggleLike = (id) =>
+    setWishlist((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
 
   const closeCart = useCallback(() => setCartOpen(false), [])
 
@@ -81,7 +85,7 @@ export default function App() {
 
       <main id="shop" className="scroll-mt-32">
         {sections.map(({ category, items }) => (
-          <ProductSection key={category.id} category={category} products={items} quantities={quantities} onAdd={addToCart} />
+          <ProductSection key={category.id} category={category} products={items} quantities={quantities} onAdd={addToCart} wishlist={wishlist} onToggleLike={toggleLike} />
         ))}
 
         {sections.length === 0 && (
