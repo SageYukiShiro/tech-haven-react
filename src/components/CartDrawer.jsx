@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import { Minus, PackageCheck, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
+import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
 import { formatPeso, img } from '../utils/format.js'
 
 // Slide-in cart. It owns no data: everything arrives as props and every button
 // calls a function that App handed down.
-export default function CartDrawer({ open, items, total, order, onClose, onChangeQty, onRemove, onCheckout, onDismissOrder }) {
+export default function CartDrawer({ open, items, total, onClose, onChangeQty, onRemove, onCheckout }) {
   // Esc closes the drawer and the page behind it stops scrolling while it is open
   useEffect(() => {
     if (!open) return
@@ -70,20 +70,7 @@ export default function CartDrawer({ open, items, total, order, onClose, onChang
             </ul>
           )}
 
-          {items.length === 0 && order && (
-            <div className="mt-8 bg-white p-6 text-center">
-              <PackageCheck size={48} strokeWidth={1.5} className="mx-auto text-green-600" />
-              <h3 className="mt-3 font-pixel text-xl">ORDER CONFIRMED!</h3>
-              <p className="mt-2 text-sm text-neutral-600">
-                Thank you! {order.count} item(s) · {formatPeso(order.total)}. This is a demo store, so no payment was taken.
-              </p>
-              <button type="button" onClick={onDismissOrder} className="mt-4 cursor-pointer bg-brand px-5 py-2 font-semibold text-white shadow-pixel">
-                Continue shopping
-              </button>
-            </div>
-          )}
-
-          {items.length === 0 && !order && (
+          {items.length === 0 && (
             <div className="mt-8 bg-white p-6 text-center">
               <ShoppingBag size={48} strokeWidth={1.25} className="mx-auto text-neutral-400" />
               <p className="mt-3 font-semibold">Your cart is empty</p>

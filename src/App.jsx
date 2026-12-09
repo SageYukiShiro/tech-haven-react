@@ -1,9 +1,14 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import ProductSection from './components/ProductSection.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import Footer from './components/Footer.jsx'
+import AuthPage from './components/AuthPage.jsx'
+import InfoPage from './components/InfoPage.jsx'
+import Checkout from './components/Checkout.jsx'
+import Orders from './components/Orders.jsx'
+import { pages } from './data/pages.js'
 import { categories, products } from './data/products.js'
 
 export default function App() {
@@ -12,17 +17,35 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [cart, setCart] = useState([]) // [{ id, qty }]
   const [cartOpen, setCartOpen] = useState(false)
-  const [order, setOrder] = useState(null) // { count, total } after checking out
   const [wishlist, setWishlist] = useState([]) // ids of hearted products
 
+  const [users, setUsers] = useState([{ name: 'Demo User', email: 'demo@techhaven.com', password: 'password123' }])
+  const [user, setUser] = useState(null)
+  const [orders, setOrders] = useState([])
+  const [page, setPage] = useState(window.location.hash.slice(1))
+
+  // Simple page switching with the URL hash, so the Back button works
+  useEffect(() => {
+    const onHash = () => {
+      setPage(window.location.hash.slice(1))
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  const go = (to) => { window.location.hash = to }
+  const login = (found) => { setUser(found); go(cart.length ? 'checkout' : 'top') }
+  const signup = (newUser) => { setUsers([...users, newUser]); login(newUser) }
+  const logout = () => { setUser(null); setOrders([]); setCart([]); go('top') }
+
   const selectCategory = (id) => {
+    go('top')
     setActiveCategory(id)
-    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
+    setTimeout(() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' }), 50)
   }
 
   // ---- cart actions (always build a new array, never mutate state) ----
   const addToCart = (id) => {
-    setOrder(null)
     setCart((current) =>
       current.some((line) => line.id === id)
         ? current.map((line) => (line.id === id ? { ...line, qty: line.qty + 1 } : line))
@@ -49,9 +72,17 @@ export default function App() {
   const quantities = Object.fromEntries(cart.map((line) => [line.id, line.qty]))
 
   const checkout = () => {
-    setOrder({ count: cartCount, total: cartTotal })
-    setCart([])
+    setCartOpen(false)
+    go(user ? 'checkout' : 'login')
   }
+
+  const placeOrder = (details) => {
+    setOrders([{ id: Date.now(), items: cartItems, total: cartTotal, status: 'To ship', ...details }, ...orders])
+    setCart([])
+    go('orders')
+  }
+
+  const cancelOrder = (id) => setOrders(orders.map((o) => (o.id === id ? { ...o, status: 'Cancelled' } : o)))
 
   // Filter the data first, then render whatever is left with .map()
   const query = search.trim().toLowerCase()
@@ -76,11 +107,21 @@ export default function App() {
         cartCount={cartCount}
         onCartClick={() => setCartOpen(true)}
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(value) => { setSearch(value); if (page && page !== 'shop') go('top') }}
+        user={user}
+        onLogout={logout}
         categories={categories}
         activeCategory={activeCategory}
         onSelectCategory={selectCategory}
       />
+      {page === 'checkout' && user ? (
+        <Checkout items={cartItems} total={cartTotal} onPlaceOrder={placeOrder} />
+      ) : page === 'orders' && user ? (
+        <Orders orders={orders} onCancel={cancelOrder} />
+      ) : pages[page] ? (
+        <InfoPage {...pages[page]} />
+      ) : (
+        <>
       <Hero onShop={selectCategory} />
 
       <main id="shop" className="scroll-mt-32">
@@ -101,21 +142,23 @@ export default function App() {
         )}
       </main>
 
+        </>
+      )}
+
       <Footer />
+
+      {(page === 'login' || page === 'signup') && (
+        <AuthPage key={page} mode={page} users={users} onSignup={signup} onLogin={login} />
+      )}
 
       <CartDrawer
         open={cartOpen}
         items={cartItems}
         total={cartTotal}
-        order={order}
         onClose={closeCart}
         onChangeQty={changeQty}
         onRemove={removeFromCart}
         onCheckout={checkout}
-        onDismissOrder={() => {
-          setOrder(null)
-          setCartOpen(false)
-        }}
       />
     </div>
   )

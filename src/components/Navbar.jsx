@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Menu, ShoppingBag, X } from 'lucide-react'
+import { Archive, Menu, MessageCircle, ShoppingBag, User, X } from 'lucide-react'
 import SearchBox from './SearchBox.jsx'
 import CategoryNav from './CategoryNav.jsx'
 import { img } from '../utils/format.js'
 
-export default function Navbar({ cartCount = 0, onCartClick, search, onSearchChange, categories, activeCategory, onSelectCategory }) {
+export default function Navbar({ cartCount = 0, onCartClick, search, onSearchChange, categories, activeCategory, onSelectCategory, user, onLogout }) {
   // toggle state: is the mobile menu open?
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -25,6 +25,11 @@ export default function Navbar({ cartCount = 0, onCartClick, search, onSearchCha
         <SearchBox value={search} onChange={onSearchChange} className="hidden flex-1 md:flex" />
 
         <div className="ml-auto flex items-center gap-3 md:ml-0">
+          <a href={user ? '#orders' : '#login'} aria-label="My orders" className="hover:text-brand"><Archive size={30} strokeWidth={1.5} /></a>
+          <a href="#support" aria-label="Customer support" className="hover:text-brand"><MessageCircle size={30} strokeWidth={1.5} /></a>
+          <a href={user ? '#orders' : '#login'} aria-label="Account" className="hover:text-brand"><User size={30} strokeWidth={1.5} /></a>
+          {user && <button type="button" onClick={onLogout} className="cursor-pointer text-sm font-semibold hover:text-brand">Log out</button>}
+
           <button type="button" onClick={onCartClick} aria-label={`Open cart, ${cartCount} items`} className="relative cursor-pointer p-1 hover:text-brand">
             <ShoppingBag size={30} strokeWidth={1.5} />
             {cartCount > 0 && (
