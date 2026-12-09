@@ -1,7 +1,7 @@
 # Tech Haven — React rebuild of my USERDES project
 
 Tech Haven is the tech store for both newbies and enthusiasts (phones, laptops, computers, consoles and games).
-This is the **ReactJS + Tailwind CSS** version of my USERDES wireframe, rebuilt from the static Bootstrap site.
+This is the **ReactJS + Tailwind CSS** version of my USERDES wireframe, 
 
 ## Tech stack
 
