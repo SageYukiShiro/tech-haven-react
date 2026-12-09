@@ -22,7 +22,7 @@ export default function ProductCard({ product, quantityInCart, onAdd, liked, onT
         </button>
       </div>
       <p className="mt-3 font-bold">{formatPeso(price)}</p>
-      <h3 className="mb-3 mt-1 text-[0.78rem] font-semibold leading-tight">{name}</h3>
+      <h3 className="mb-3 mt-1 break-words text-[0.78rem] font-semibold leading-tight">{name}</h3>
       <button
         type="button"
         onClick={() => onAdd(id)}
